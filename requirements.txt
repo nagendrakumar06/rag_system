@@ -1,0 +1,28 @@
+# Core web framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+streamlit==1.28.1
+python-multipart==0.0.6
+
+# Document processing libraries
+pypdf2==3.0.1
+python-docx==1.1.0
+
+# Vector database and embeddings
+sentence-transformers==2.2.2
+faiss-cpu==1.7.4
+pandas==2.1.4
+
+# LLM client for Ollama
+ollama==0.1.7
+
+# Configuration and utilities
+pydantic==2.5.0
+pydantic-settings==2.1.0
+python-dotenv==1.0.0
+tiktoken==0.5.2
+
+# Testing framework
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2

@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  # Ollama service - provides the LLM
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rag_ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    # Note: You'll need to pull the model after starting:
+    # docker exec rag_ollama ollama pull qwen2.5:1.5b
+    restart: unless-stopped
+
+  # RAG API service
+  rag_api:
+    build: .
+    container_name: rag_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./faiss_index:/app/faiss_index
+      - ./hdfs_storage:/app/hdfs_storage
+      - ./mapping.csv:/app/mapping.csv
+      - ./uploads:/app/uploads
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=qwen2.5:1.5b
+      - EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+      - CHUNK_SIZE=512
+      - CHUNK_OVERLAP=50
+      - TOP_K=3
+      - SIMILARITY_THRESHOLD=0.7
+    depends_on:
+      - ollama
+    restart: unless-stopped
+    command: uvicorn app.api:app --host 0.0.0.0 --port 8000
+
+  # Streamlit UI service
+  rag_ui:
+    build: .
+    container_name: rag_ui
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./faiss_index:/app/faiss_index
+      - ./hdfs_storage:/app/hdfs_storage
+      - ./mapping.csv:/app/mapping.csv
+      - ./uploads:/app/uploads
+    environment:
+      - API_BASE_URL=http://rag_api:8000
+    depends_on:
+      - rag_api
+    restart: unless-stopped
+    command: streamlit run streamlit_app.py --server.port 8501 --server.address 0.0.0.0
+
+volumes:
+  ollama_data:

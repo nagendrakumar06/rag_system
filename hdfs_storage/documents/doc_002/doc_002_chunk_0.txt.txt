@@ -1,0 +1,9 @@
+
+            RAG (Retrieval-Augmented Generation) combines information retrieval with 
+            language generation. It first searches relevant documents to find context, 
+            then uses that context to generate accurate, grounded answers. This approach 
+            reduces hallucinations by grounding responses in actual source material. 
+            RAG systems use vector databases to store document embeddings and semantic 
+            search to retrieve relevant chunks. The process involves embedding documents, 
+            storing them in a vector database, and retrieving similar chunks when answering questions.
+            

@@ -1,0 +1,8 @@
+
+            Vector databases store and search high-dimensional vectors efficiently. 
+            They use similarity search to find vectors closest to a query vector. 
+            Popular vector databases include ChromaDB, FAISS, and Pinecone. They are 
+            essential for semantic search and RAG applications. Embeddings are typically 
+            384 or 768 dimensions. FAISS is a free, open-source library for efficient 
+            similarity search. It supports both CPU and GPU acceleration.
+            
